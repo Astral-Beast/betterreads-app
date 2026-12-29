@@ -61,12 +61,13 @@
     }
     return y;
   };
-  // The largest size at which a title takes few enough lines.
+  // The largest size at which a title takes few enough lines, with no word split.
   const fitted = (text, sizes, width, most) => {
     for (const size of sizes) {
       const font = `600 ${size}px ${BOOK}`;
       const rows = lines(text, font, width, most);
-      if (!rows.at(-1)?.endsWith("…") || size === sizes.at(-1)) return { size, font, rows };
+      const whole = text.split(/\s+/).every((word) => pen.measureText(word).width <= width);
+      if ((whole && !rows.at(-1)?.endsWith("…")) || size === sizes.at(-1)) return { size, font, rows };
     }
   };
 
@@ -101,7 +102,7 @@
     } else {
       pen.fillStyle = "rgb(0 0 0 / .28)";
       pen.fillRect(EDGE, y, 20, height);
-      const name = fitted(title, [44, 36, 30], COVER - 76, 7);
+      const name = fitted(title, [44, 38, 32, 26], COVER - 76, 7);
       write(name.rows, name.font, "#f4efe2", EDGE + 46, y + 32, name.size * 1.18);
       const by = `400 25px ${BOOK}`;
       write(lines(authors, by, COVER - 76, 1), by, "#f4efe2", EDGE + 46, y + height - 62, 34);

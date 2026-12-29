@@ -172,6 +172,8 @@ templates.env.filters.update(
     year=year_name,
     # One of six cloth colors for a book without a cover, always the same one.
     cloth=lambda title: sum(map(ord, title)) % 6,
+    # How far to shrink the title on that cover, so its longest word fits on a line.
+    long_word=lambda title: min(3, max(0, (max(map(len, title.split()), default=0) - 8) // 2)),
     stars=lambda half: f"{half / 2:g}",
 )
 

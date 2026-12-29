@@ -91,6 +91,8 @@ label > input:not([type=checkbox], [type=radio]), label > textarea { display: bl
   font: 600 clamp(.5rem, 12cqw, 1.25rem)/1.15 var(--book); hyphens: auto;
   background: linear-gradient(90deg, rgb(0 0 0 / .28) 6cqw, transparent 7cqw);
 }
+.long1 { font-size: clamp(.375rem, 10cqw, 1.25rem); } .long2 { font-size: clamp(.375rem, 8.75cqw, 1.25rem); }
+.long3 { font-size: clamp(.3125rem, 7.5cqw, 1.25rem); }
 .plain-jacket span:first-child { padding-bottom: .15em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
 .plain-jacket span + span { font-weight: 400; font-size: .75em; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @container (max-width: 4rem) { .plain-jacket span + span { display: none; } }
