@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% set tab = "search" %}
+{% block title %}{{ q ~ " · " if q }}Find a book · BetterReads{% endblock %}
+{% block main %}
+{% if replacing %}
+<h1>Find the match</h1>
+<p>Choose the right book for “{{ replacing.title }}”. Your dates, rating and review move to it.</p>
+{% else %}
+<h1 class="{{ 'visually-hidden' if q }}">Find a book</h1>
+{% endif %}
+<form class="find" action="/search" role="search"{% if installed %} data-live{% endif %}>
+  <input type="search" name="q" value="{{ q }}" aria-label="Title or author" placeholder="Title or author" enterkeyhint="search" autocomplete="off" autocapitalize="none" maxlength="200"{% if not q %} autofocus{% endif %}>
+  {% if replacing %}<input type="hidden" name="for" value="{{ replacing.key }}">{% endif %}
+  <button class="main">Find</button>
+</form>
+<div id="searching" role="status" hidden><span></span></div>
+<div id="results" aria-live="polite">{% include "_results.html" %}</div>
+{% endblock %}

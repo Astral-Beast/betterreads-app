@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% set tab = "log" %}{% import "_macros.html" as m %}
+{% block title %}Log · BetterReads{% endblock %}
+{% block main %}
+{% with view = "yours" %}{% include "_log_tabs.html" %}{% endwith %}
+{% if not years and not gave_up %}
+<p class="more">Books you finish are listed here, with the date you finished them.</p>
+{% endif %}
+{% if summary %}
+<a class="note year-card more" href="/log/year/{{ latest }}">
+  <span class="what"><strong>Your {{ latest }} in books</strong><span>{{ summary.books }} {{ "book" if summary.books == 1 else "books" }}{% if summary.pages %} · {{ "{:,}".format(summary.pages) }} pages{% endif %}</span></span>
+  <span class="fan" aria-hidden="true">{% for book in years[latest][:3] %}{{ m.cover(book) }}{% endfor %}</span>
+</a>
+{% endif %}
+{% if years %}<p class="more"><a href="/shelves?status=read">See the books you’ve read by genre</a></p>{% endif %}
+{% for year, entries in years.items() %}
+<h2>{{ year or "No date" }} <span class="count">{{ entries | length }}</span></h2>
+{% if not year %}<p><a href="/log/years">Add the years you read them</a></p>{% endif %}
+{% include "_entries.html" %}
+{% endfor %}
+{% if gave_up %}
+<h2>Did not finish <span class="count">{{ gave_up | length }}</span></h2>
+{% with entries = gave_up %}{% include "_entries.html" %}{% endwith %}
+{% endif %}
+{% endblock %}

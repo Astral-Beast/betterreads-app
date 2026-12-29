@@ -1,0 +1,28 @@
+services:
+  betterreads:
+    build:
+      context: .
+      args:
+        # Must match the owner of the NAS folder, if you use one. See `id -u`.
+        UID: ${BETTERREADS_UID:-1000}
+    restart: unless-stopped
+    ports:
+      # Reachable only from the server itself. Tailscale Serve passes phones on to it.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Accounts, shelves, reviews and everyday covers. Keep this on the server's
+      # own disk: SQLite is not safe on a network share.
+      - data:/data
+      # Full-size covers and nightly backups. Set BETTERREADS_ARCHIVE in .env to a
+      # NAS folder that holds a file called .betterreads. Without it, this is unused.
+      - ${BETTERREADS_ARCHIVE:-archive}:/archive
+    environment:
+      # Optional: an email or web address, so Open Library can reach whoever
+      # runs this server. It allows faster lookups in return.
+      BETTERREADS_CONTACT: ${BETTERREADS_CONTACT:-}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:
+  archive:

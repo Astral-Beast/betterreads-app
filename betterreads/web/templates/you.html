@@ -1,0 +1,66 @@
+{% extends "base.html" %}{% set tab = "you" %}{% import "_macros.html" as m %}
+{% block title %}You · BetterReads{% endblock %}
+{% block main %}
+<h1>{{ reader.display_name }}</h1>
+<p class="quiet">Signed in as {{ reader.username }}</p>
+<form method="post" action="/logout"><button>Sign out</button></form>
+
+<section>
+  <h2>Readers here <span class="count">{{ readers | length }}</span></h2>
+  <ul class="plain">{% for r in readers %}<li>{{ r.display_name }}</li>{% endfor %}</ul>
+  {% if invite_link %}
+  <div class="note" role="status">
+    <p>Send this link to one person. It works once, for 7 days.</p>
+    <label>Invite link <input readonly value="{{ invite_link }}" id="invite"></label>
+    <button data-share="invite" hidden>Share link</button>
+  </div>
+  {% elif reader.is_owner %}
+  <form method="post" action="/invites"><button class="main">Invite someone</button></form>
+  {% endif %}
+</section>
+
+<section id="activity">
+  <h2>Community log</h2>
+  <form method="post" action="/you/activity">
+    <label class="check"><input type="checkbox" name="show" value="1"{% if reader.shows_activity %} checked{% endif %}> Show other readers what I’m reading and what I finish</label>
+    <p class="quiet">Your stars and reviews are shared too, unless you untick that on a book’s page. Those also show on the book’s page, whatever you choose here.</p>
+    <div class="row"><button>Save</button>{% if saved == "activity" %}<span class="quiet" role="status">Saved</span>{% endif %}</div>
+  </form>
+  {% if saved == "reviews" %}<p class="note more" role="status">All your stars and reviews are now shared.</p>{% endif %}
+  {% if private %}
+  <form method="post" action="/you/share-reviews" class="more">
+    <p>Your stars or review for {{ private }} {{ "book is" if private == 1 else "books are" }} private. They came from Goodreads, were saved before sharing was the default, or were unticked by you.</p>
+    <button>Share {{ "it" if private == 1 else "all " ~ private }}</button>
+  </form>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Goodreads</h2>
+  <p>Bring over your shelves, ratings, dates and reviews.</p>
+  <p><a class="button" href="/import">Import from Goodreads</a></p>
+</section>
+
+<section hidden>
+  <h2>Look</h2>
+  <fieldset class="looks">
+    <legend>Colors on this device</legend>
+    {% for value, label in [('dark', 'Dark'), ('light', 'Light'), ('device', 'Match device')] %}
+    <label class="check"><input type="radio" name="theme" value="{{ value }}" autocomplete="off"> {{ label }}</label>
+    {% endfor %}
+  </fieldset>
+  <label class="check"><input type="checkbox" id="scenery" autocomplete="off"> Moving background on this device</label>
+</section>
+
+<section>
+  <h2>Change password</h2>
+  {% if saved == "password" %}<p class="note" role="status">Password changed. Your other devices are signed out.</p>{% endif %}
+  {{ m.error_note(error) }}
+  <form method="post" action="/you/password" class="stack">
+    <input class="visually-hidden" autocomplete="username" value="{{ reader.username }}" tabindex="-1" aria-hidden="true" readonly>
+    <label>Current password <input name="current" type="password" autocomplete="current-password" required></label>
+    <label>New password <input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label>
+    <button>Change password</button>
+  </form>
+</section>
+{% endblock %}

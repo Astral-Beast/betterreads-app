@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block title %}Covers for {{ book.title }} · BetterReads{% endblock %}
+{% block main %}
+<p><a href="/book/{{ book.key }}">Back to {{ book.title }}</a></p>
+<h1>Choose a cover</h1>
+<form method="post" action="/book/{{ book.key }}/covers/upload" enctype="multipart/form-data" class="upload" data-upload>
+  <label class="button">Use your own image <input type="file" name="image" accept="image/*" required></label>
+  <button data-save>Upload</button>
+</form>
+{% if failed %}{{ m.error_note("Open Library isn’t answering, so its covers can’t be listed. Try again in a minute.") }}
+{% elif covers %}
+<form method="post" action="/book/{{ book.key }}/covers">
+  <ul class="covers">
+    {% for id in covers %}
+    <li><button name="cover_id" value="{{ id }}" aria-label="Cover {{ loop.index }}" aria-pressed="{{ 'true' if id == current else 'false' }}"><span class="cover"><img src="/covers/{{ id }}-M.jpg" alt="" loading="lazy" decoding="async"></span></button></li>
+    {% endfor %}
+  </ul>
+  <p class="note" id="no-covers" role="status" hidden>The covers couldn’t be loaded. Try again in a minute, or use your own image.</p>
+</form>
+{% else %}
+<p>There are no covers to choose from for this book, but you can use your own image.</p>
+{% endif %}
+{% endblock %}

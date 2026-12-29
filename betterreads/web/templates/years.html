@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% set tab = "log" %}{% import "_macros.html" as m %}
+{% block title %}Add years · BetterReads{% endblock %}
+{% block main %}
+<h1>When did you read them?</h1>
+{% if undated %}
+<p>Fill in the years you remember and leave the rest blank.</p>
+<form method="post" action="/log/years" data-keep="years" data-reader="{{ reader.id }}">
+  <ul class="entries years">
+    {% for book in undated %}
+    <li><label>{{ m.cover(book) }}<span class="what"><strong>{{ book.title }}</strong><span>{{ book.authors | authors }}</span></span><input name="{{ book.reading_id }}" inputmode="numeric" pattern="(19|20)[0-9][0-9]" title="A year, such as 2019" maxlength="4" autocomplete="off" placeholder="Year"></label></li>
+    {% endfor %}
+  </ul>
+  <div class="savebar"><span data-unsaved role="status"></span><button class="main">Save years</button></div>
+</form>
+{% include "_leaving.html" %}
+{% else %}
+<p>Every book you’ve finished has a date. <a href="/log">Back to your log</a></p>
+{% endif %}
+{% endblock %}

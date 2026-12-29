@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% set tab = "home" %}{% import "_macros.html" as m %}
+{% block title %}Reading · BetterReads{% endblock %}
+{% block main %}
+{% if counts %}{% include "_shelf_tabs.html" %}{% endif %}
+<h1>{{ "Reading now" if reading else "Your books" }}</h1>
+{% if reading %}
+<ul class="now">
+  {% for book in reading %}
+  <li>
+    <a href="/book/{{ book.key }}">{{ m.cover(book, "L") }}<span class="what"><strong>{{ book.title }}</strong><span>{{ book.authors | authors }}</span></span></a>
+    <form method="post" action="/book/{{ book.key }}/shelf"><input type="hidden" name="today" data-today><button name="status" value="read">I finished it</button></form>
+  </li>
+  {% endfor %}
+</ul>
+{% elif want %}
+<p>You’re not in the middle of anything. Pick one from below, or <a href="/search">find a book</a>.</p>
+{% else %}
+<p>Find a book you’re reading, or one you’ve been meaning to.</p>
+<p><a class="button main" href="/search">Find a book</a></p>
+<p>Coming from Goodreads? <a href="/import">Import your library</a>.</p>
+{% endif %}
+
+{% if want %}
+<h2>Want to read <span class="count">{{ want | length }}</span></h2>
+<ul class="shelf">
+  {% for book in want[:5] %}<li>{{ m.tile(book) }}</li>{% endfor %}
+</ul>
+<p><a href="/shelves">See {% if want | length > 5 %}all {{ want | length }}{% else %}them{% endif %} by genre</a></p>
+{% endif %}
+
+{% if finished %}
+<h2>Just finished</h2>
+{% with entries = finished %}{% include "_entries.html" %}{% endwith %}
+<p><a href="/log">See your whole log</a></p>
+{% endif %}
+{% endblock %}

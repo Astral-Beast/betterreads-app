@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% set tab = "log" %}{% import "_macros.html" as m %}
+{% block title %}Community log · BetterReads{% endblock %}
+{% block main %}
+{% with view = "community" %}{% include "_log_tabs.html" %}{% endwith %}
+{% if hidden %}<p class="quiet more">Your own books are hidden from here. You can change that <a href="/you#activity">under You</a>.</p>{% endif %}
+
+<h2>Reading now</h2>
+{% if reading %}
+<ul class="shelf">
+  {% for book in reading %}<li><a href="/book/{{ book.key }}" aria-label="{{ book.display_name }} is reading {{ book.title }}">{{ m.cover(book) }}<span class="caption">{{ book.title }}</span><span class="who">{{ book.display_name }}</span></a></li>{% endfor %}
+</ul>
+{% else %}
+<p>Nobody is in the middle of a book.</p>
+{% endif %}
+
+<h2>Newly finished</h2>
+{% if finished %}
+<ul class="entries feed">
+  {% for book in finished %}
+  <li>
+    <a href="/book/{{ book.key }}">
+      {{ m.cover(book) }}
+      <span class="what"><span><b>{{ book.display_name }}</b> finished</span><strong>{{ book.title }}</strong><span>{{ book.authors | authors }}</span>{% if book.half_stars %}{{ m.stars(book.half_stars) }}{% endif %}</span>
+      <time class="stamp" datetime="{{ book.finished_on }}">{{ book.finished_on | stamp }}</time>
+    </a>
+    {% if book.body and book.spoiler %}<details><summary>Review with spoilers. Show it</summary><p class="prose">{{ book.body }}</p></details>
+    {% elif book.body %}<p class="prose">{{ book.body }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Books that readers here finish show up in this list for three months.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% set tab = "log" %}{% import "_macros.html" as m %}
+{% block title %}{{ year }} in books · BetterReads{% endblock %}
+{% block main %}
+<nav class="between" aria-label="Years">
+  {% if earlier %}<a class="button" href="/log/year/{{ earlier }}" aria-label="{{ earlier }}, the year before">‹ {{ earlier }}</a>{% else %}<span></span>{% endif %}
+  <h1>{{ year }}</h1>
+  {% if later %}<a class="button" href="/log/year/{{ later }}" aria-label="{{ later }}, the year after">{{ later }} ›</a>{% else %}<span></span>{% endif %}
+</nav>
+<dl class="figures">
+  <div><dt>{{ "Book" if summary.books == 1 else "Books" }}</dt><dd>{{ summary.books }}</dd></div>
+  <div><dt>Pages</dt><dd>{{ "{:,}".format(summary.pages) if summary.pages else "–" }}</dd></div>
+  <div><dt>Average rating</dt><dd>{{ summary.rating or "–" }}</dd></div>
+</dl>
+{% if summary.pages %}<p class="quiet">Pages go by a typical edition of each book.{% if summary.without_pages %} {{ summary.without_pages }} {{ "book has" if summary.without_pages == 1 else "books have" }} no page count.{% endif %}</p>{% endif %}
+{% if summary.genres %}
+<h2>Top genres</h2>
+<ul class="plain">{% for genre, count in summary.genres %}<li>{{ genre }} <span class="count">{{ count }}</span></li>{% endfor %}</ul>
+{% endif %}
+<h2>What you finished</h2>
+<ul class="bookcase">
+  {% for book in entries %}<li>{{ m.tile(book) }}</li>{% endfor %}
+</ul>
+{% if undated %}<p class="note more">{{ undated }} {{ "book you’ve read has" if undated == 1 else "books you’ve read have" }} no date, so {{ "it isn’t" if undated == 1 else "they aren’t" }} part of any year. <a href="/log/years">Add the years</a></p>{% endif %}
+<p class="more"><a href="/log">Back to your log</a></p>
+{% endblock %}

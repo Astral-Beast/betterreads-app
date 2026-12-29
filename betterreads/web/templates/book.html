@@ -1,0 +1,115 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block title %}{{ book.title }} · BetterReads{% endblock %}
+{% block main %}
+<article class="book">
+  <header>
+    <a class="pick" href="/book/{{ book.key }}/covers">
+      {{ m.jacket(book.title, book.authors | authors, cover, eager=True) }}
+      Change cover
+    </a>
+    <div>
+      <h1>{{ book.title }}</h1>
+      <p>{{ book.authors | authors }}{% if book.year %}<br><span class="quiet">First published {{ book.year | year }}</span>{% endif %}</p>
+      {% if readings and readings[0].finished_on and status == "read" %}<time class="stamp" datetime="{{ readings[0].finished_on }}">{{ readings[0].finished_on | stamp }}</time>{% endif %}
+    </div>
+  </header>
+
+  {% if book.added_by %}
+  <p>Only you can see this book, because it isn’t linked to Open Library. <a href="/search?q={{ (book.title ~ ' ' ~ (book.authors | authors)) | urlencode }}&amp;for={{ book.key }}">Find its match</a> to get covers and a description.</p>
+  {% endif %}
+
+  <form method="post" action="/book/{{ book.key }}/shelf" class="choices" aria-label="Shelf">
+    <input type="hidden" name="today" data-today>
+    {% for value, label in statuses.items() %}
+    <button name="status" value="{{ value }}" aria-pressed="{{ 'true' if status == value else 'false' }}">{{ label }}</button>
+    {% endfor %}
+  </form>
+
+  {% if status %}
+  <form method="post" action="/book/{{ book.key }}/genre" class="genre" id="genre">
+    <label for="genre-name">Genre</label>
+    <select name="genre" id="genre-name">
+      <option value="">{{ usual_genre or "Not sorted yet" }}{% if chosen_genre %} (automatic){% endif %}</option>
+      {% for name in genres if name == chosen_genre or name != usual_genre %}<option{% if name == chosen_genre %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <button>Save</button>
+    {% if request.query_params.get("saved") == "genre" %}<span class="quiet" role="status">Saved</span>{% endif %}
+  </form>
+  {% endif %}
+
+  {% if status in ("reading", "read", "abandoned") or review %}
+  <section>
+    <h2 id="rate">Your rating</h2>
+    <form method="post" action="/book/{{ book.key }}/rating" data-autosave class="rate">
+      <div class="halves" role="radiogroup" aria-labelledby="rate">
+        {% for half in range(1, 11) %}<label class="{{ 'left' if half % 2 else 'right' }}"><input type="radio" name="half_stars" value="{{ half }}"{% if review and review.half_stars == half %} checked{% endif %}><span class="visually-hidden">{{ half | stars }} stars</span></label>{% endfor %}
+      </div>
+      <button data-clear type="button" hidden>Clear</button>
+      <button data-save>Save rating</button>
+      <span class="quiet" role="status"></span>
+    </form>
+  </section>
+
+  <section id="review">
+    <form method="post" action="/book/{{ book.key }}/review" class="stack" data-keep="review" data-reader="{{ reader.id }}">
+      <label class="heading">Your review <textarea name="body" rows="5" maxlength="20000" placeholder="What did you make of it?">{{ review.body if review }}</textarea></label>
+      <label class="check"><input type="checkbox" name="shared" value="1"{% if not review or review.shared %} checked{% endif %}> Show my rating and review to other readers here</label>
+      <label class="check"><input type="checkbox" name="spoiler" value="1"{% if review and review.spoiler %} checked{% endif %}> Hide the review behind a spoiler warning</label>
+      <div class="row"><button class="main">Save review</button><span class="quiet" data-unsaved role="status"></span></div>
+    </form>
+    <p class="more"><a class="button" href="/book/{{ book.key }}/card">Share as a picture</a></p>
+  </section>
+  {% endif %}
+
+  {% if readings %}
+  <details class="fold"{% if status == "read" and not readings[0].finished_on %} open{% endif %}>
+    <summary>Dates{% if readings | length > 1 %} <span class="count">{{ readings | length }} readings</span>{% endif %}</summary>
+    {% for reading in readings %}
+    <form method="post" action="/book/{{ book.key }}/readings/{{ reading.id }}" class="dates" data-keep="dates" data-reader="{{ reader.id }}">
+      {% for name, label, day in [("started", "Started", reading.started_on), ("finished", "Finished", reading.finished_on)] %}
+      {% set blank = status == "read" and not reading.started_on and not reading.finished_on %}
+      <fieldset>
+        <legend>{{ label }}</legend>
+        <input class="day" type="date" name="{{ name }}" value="{{ day if day and day | length > 4 else '' }}" aria-label="{{ label }} on">
+        <input class="year" name="{{ name }}_year" value="{{ day[:4] if day else '' }}" inputmode="numeric" pattern="(19|20)[0-9][0-9]" title="A year, such as 2019" maxlength="4" autocomplete="off" placeholder="Year" aria-label="{{ label }} in year">
+        <label class="check"><input type="checkbox" name="{{ name }}_year_only" value="1"{% if blank or (day and day | length == 4) %} checked{% endif %}> Year only</label>
+      </fieldset>
+      {% endfor %}
+      <div class="row"><button>Save dates</button><span class="quiet" data-unsaved role="status"></span></div>
+    </form>
+    {% endfor %}
+  </details>
+  {% endif %}
+
+  {% if book.description %}
+  <section>
+    <h2>About this book</h2>
+    <div class="blurb">{% for paragraph in book.description.split("\n") if paragraph.strip() %}<p>{{ paragraph }}</p>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if others %}
+  <section>
+    <h2>Other readers</h2>
+    {% for other in others %}
+    <div class="other">
+      <p><strong>{{ other.display_name }}</strong> {% if other.half_stars %}{{ m.stars(other.half_stars) }}{% endif %}</p>
+      {% if other.body and other.spoiler %}<details><summary>Contains spoilers. Show it</summary><p class="prose">{{ other.body }}</p></details>
+      {% elif other.body %}<p class="prose">{{ other.body }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if status %}
+  <details class="fold">
+    <summary>Remove from your books</summary>
+    <form method="post" action="/book/{{ book.key }}/shelf">
+      <p>This also deletes your dates, rating and review for it.</p>
+      <button class="danger" name="status" value="remove">Remove book</button>
+    </form>
+  </details>
+  {% endif %}
+</article>
+{% include "_leaving.html" %}
+{% endblock %}

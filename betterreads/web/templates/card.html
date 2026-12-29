@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block title %}Share {{ book.title }} · BetterReads{% endblock %}
+{% block head %}{% if review %}<script src="/static/card.js" defer></script>{% endif %}{% endblock %}
+{% block main %}
+<p><a href="/book/{{ book.key }}">Back to {{ book.title }}</a></p>
+<h1>Share as a picture</h1>
+{% if review %}
+<div id="card" class="cloth{{ book.title | cloth }}" data-title="{{ book.title }}" data-authors="{{ book.authors | authors }}"
+     data-stars="{{ review.half_stars or 0 }}" data-finished="{{ finished | stamp if finished }}" data-covers="{{ covers | tojson | forceescape }}">
+  <img alt="" hidden>
+  <p role="status">Drawing your picture</p>
+  {% if review.body %}
+  <label class="check"><input type="checkbox"{% if not review.spoiler %} checked{% endif %} autocomplete="off"> Include my review{% if review.spoiler %}, which has spoilers{% endif %}</label>
+  <template>{{ review.body }}</template>
+  {% endif %}
+  <div class="send" hidden>
+    <button class="main" data-send hidden>Share</button>
+    <button data-copy hidden>Copy picture</button>
+    <a class="button" data-keep-file>Save picture</a>
+  </div>
+</div>
+<p class="quiet">The picture is made on this device and holds only what you see. Sharing it doesn’t open your account or your other books to anyone.</p>
+<noscript><p>Drawing the picture needs JavaScript.</p></noscript>
+{% else %}
+<p>Add stars or a review for this book first, then come back here.</p>
+{% endif %}
+{% endblock %}

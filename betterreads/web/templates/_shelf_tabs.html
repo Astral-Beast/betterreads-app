@@ -1,0 +1,4 @@
+<nav class="switch shelves" aria-label="Shelves">
+  <a href="/"{% if not status %} aria-current="page"{% endif %}>All</a>
+  {% for value, label in statuses.items() %}<a href="/shelves?status={{ value }}"{% if value == status %} aria-current="page"{% endif %}>{{ label }} <span class="count">{{ counts.get(value, 0) }}</span></a>{% endfor %}
+</nav>

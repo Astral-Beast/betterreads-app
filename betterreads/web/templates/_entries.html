@@ -1,0 +1,10 @@
+{% import "_macros.html" as m %}
+<ul class="entries">
+  {% for book in entries %}
+  <li><a href="/book/{{ book.key }}">
+    {{ m.cover(book) }}
+    <span class="what"><strong>{{ book.title }}</strong><span>{{ book.authors | authors }}</span>{% if book.half_stars %}{{ m.stars(book.half_stars) }}{% endif %}</span>
+    {% if book.finished_on is defined and book.finished_on %}<time class="stamp" datetime="{{ book.finished_on }}">{{ book.finished_on | stamp }}</time>{% endif %}
+  </a></li>
+  {% endfor %}
+</ul>

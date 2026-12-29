@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block title %}Join · BetterReads{% endblock %}
+{% block nav %}{% endblock %}
+{% block main %}
+<div class="door">
+  {% if invite %}
+  <h1>{{ "Set up BetterReads" if invite.makes_owner else "Join BetterReads" }}</h1>
+  <p>Keep track of what you read. No email, no ads, and nobody watching.</p>
+  {{ m.error_note(error) }}
+  <form method="post" action="/join/{{ code }}" class="stack">
+    <label>Username <input name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="2" maxlength="30" required></label>
+    <label>Name other readers see <input name="display_name" value="{{ display_name }}" autocomplete="nickname" maxlength="60" placeholder="Same as username"></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="200" required aria-describedby="pw"></label>
+    <p class="quiet" id="pw">At least 10 characters. There’s no email reset, so save it in your password manager.</p>
+    <button class="main">Create account</button>
+  </form>
+  {% if not invite.makes_owner %}<p class="quiet">Other readers here see your stars and reviews, unless you untick that on a book’s page. Whoever runs this server could still read its files.</p>{% endif %}
+  {% else %}
+  <h1>This invite has run out</h1>
+  <p>Invites work once, for 7 days. Ask for a new one, or <a href="/login">sign in</a> if you already joined.</p>
+  {% endif %}
+</div>
+{% endblock %}

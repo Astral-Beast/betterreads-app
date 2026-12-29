@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% set tab = "search" %}{% import "_macros.html" as m %}
+{% block title %}Add a book · BetterReads{% endblock %}
+{% block main %}
+<h1>Add a book by hand</h1>
+<p>Only you will see it. You can add a cover next.</p>
+{{ m.error_note(error) }}
+<form method="post" action="/add" class="stack">
+  <label>Title <input name="title" value="{{ title }}" maxlength="300" required></label>
+  <label>Author <input name="authors" value="{{ authors }}" placeholder="Separate several with commas" autocapitalize="words"></label>
+  <label>Year <input name="year" value="{{ year }}" inputmode="numeric" maxlength="4" pattern="[0-9]*"></label>
+  <button class="main">Add book</button>
+</form>
+{% endblock %}

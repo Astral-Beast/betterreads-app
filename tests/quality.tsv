@@ -1,0 +1,64 @@
+# kind	search	expected title	expected author
+misspelled	piranesi clark	Piranesi	Susanna Clarke
+misspelled	peranesi	Piranesi	Susanna Clarke
+misspelled	project hale mary	Project Hail Mary	Andy Weir
+misspelled	hary poter azkaban	Harry Potter and the Prisoner of Azkaban	J. K. Rowling
+misspelled	three body problm	The Three-Body Problem	Liu Cixin
+misspelled	name of the wnd	The Name of the Wind	Patrick Rothfuss
+misspelled	tomorow and tomorow zevin	Tomorrow, and Tomorrow, and Tomorrow	Gabrielle Zevin
+misspelled	kimmerer sweetgras	Braiding Sweetgrass	Robin Wall Kimmerer
+misspelled	tolken hobbit	The Hobbit	Tolkien
+incomplete	left hand darkness	The Left Hand of Darkness	Ursula K. Le Guin
+incomplete	handmaids tale	The Handmaid's Tale	Margaret Atwood
+incomplete	body keeps score	The Body Keeps the Score	Bessel van der Kolk
+incomplete	murderbot	Murderbot	Martha Wells
+exact	Piranesi Susanna Clarke	Piranesi	Susanna Clarke
+exact	Pride and Prejudice Jane Austen	Pride and Prejudice	Jane Austen
+exact	The Left Hand of Darkness Ursula K. Le Guin	The Left Hand of Darkness	Ursula K. Le Guin
+exact	Project Hail Mary Andy Weir	Project Hail Mary	Andy Weir
+exact	Tomorrow, and Tomorrow, and Tomorrow Gabrielle Zevin	Tomorrow, and Tomorrow, and Tomorrow	Gabrielle Zevin
+exact	Beloved Toni Morrison	Beloved	Toni Morrison
+exact	The Name of the Wind Patrick Rothfuss	The Name of the Wind	Patrick Rothfuss
+exact	Sapiens Yuval Noah Harari	Sapiens	Yuval Noah Harari
+exact	Educated Tara Westover	Educated	Tara Westover
+exact	The Three-Body Problem Liu Cixin	The Three-Body Problem	Liu Cixin
+exact	One Hundred Years of Solitude Gabriel Garcia Marquez	One Hundred Years of Solitude	Gabriel Garcia Marquez
+exact	Norwegian Wood Haruki Murakami	Norwegian Wood	Haruki Murakami
+exact	The Vegetarian Han Kang	The Vegetarian	Han Kang
+exact	My Brilliant Friend Elena Ferrante	My Brilliant Friend	Elena Ferrante
+exact	Convenience Store Woman Sayaka Murata	Convenience Store Woman	Sayaka Murata
+exact	Things Fall Apart Chinua Achebe	Things Fall Apart	Chinua Achebe
+exact	Americanah Chimamanda Ngozi Adichie	Americanah	Chimamanda Ngozi Adichie
+exact	Watchmen Alan Moore	Watchmen	Alan Moore
+exact	Persepolis Marjane Satrapi	Persepolis	Marjane Satrapi
+exact	Saga, Volume 1 Brian K. Vaughan	Saga, Volume 1	Brian K. Vaughan
+exact	Fullmetal Alchemist, Vol. 1 Hiromu Arakawa	Fullmetal Alchemist, Vol. 1	Hiromu Arakawa
+exact	The Very Hungry Caterpillar Eric Carle	The Very Hungry Caterpillar	Eric Carle
+exact	Where the Wild Things Are Maurice Sendak	Where the Wild Things Are	Maurice Sendak
+exact	Harry Potter and the Prisoner of Azkaban J. K. Rowling	Harry Potter and the Prisoner of Azkaban	J. K. Rowling
+exact	The Hunger Games Suzanne Collins	The Hunger Games	Suzanne Collins
+exact	Fourth Wing Rebecca Yarros	Fourth Wing	Rebecca Yarros
+exact	A Court of Thorns and Roses Sarah J. Maas	A Court of Thorns and Roses	Sarah J. Maas
+exact	Legends & Lattes Travis Baldree	Legends & Lattes	Travis Baldree
+exact	Iron Flame Rebecca Yarros	Iron Flame	Rebecca Yarros
+exact	The Women Kristin Hannah	The Women	Kristin Hannah
+exact	James Percival Everett	James	Percival Everett
+exact	Intermezzo Sally Rooney	Intermezzo	Sally Rooney
+exact	Orbital Samantha Harvey	Orbital	Samantha Harvey
+exact	All Fours Miranda July	All Fours	Miranda July
+exact	Onyx Storm Rebecca Yarros	Onyx Storm	Rebecca Yarros
+exact	Sunrise on the Reaping Suzanne Collins	Sunrise on the Reaping	Suzanne Collins
+exact	Atmosphere Taylor Jenkins Reid	Atmosphere	Taylor Jenkins Reid
+exact	Dungeon Crawler Carl Matt Dinniman	Dungeon Crawler Carl	Matt Dinniman
+exact	The Martian Andy Weir	The Martian	Andy Weir
+exact	Dune Frank Herbert	Dune	Frank Herbert
+exact	The Design of Everyday Things Don Norman	The Design of Everyday Things	Don Norman
+exact	Designing Data-Intensive Applications Martin Kleppmann	Designing Data-Intensive Applications	Martin Kleppmann
+exact	Braiding Sweetgrass Robin Wall Kimmerer	Braiding Sweetgrass	Robin Wall Kimmerer
+exact	The Body Keeps the Score Bessel van der Kolk	The Body Keeps the Score	Bessel van der Kolk
+exact	Salt, Fat, Acid, Heat Samin Nosrat	Salt, Fat, Acid, Heat	Samin Nosrat
+exact	Milk and Honey Rupi Kaur	Milk and Honey	Rupi Kaur
+exact	The Waste Land T. S. Eliot	The Waste Land	T. S. Eliot
+exact	Meditations Marcus Aurelius	Meditations	Marcus Aurelius
+exact	The Odyssey Homer	The Odyssey	Homer
+exact	Gideon the Ninth Tamsyn Muir	Gideon the Ninth	Tamsyn Muir

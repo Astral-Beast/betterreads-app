@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% set tab = "home" %}{% import "_macros.html" as m %}
+{% block title %}{{ statuses[status] }} · BetterReads{% endblock %}
+{% block main %}
+{% include "_shelf_tabs.html" %}
+<h1>{{ statuses[status] }}</h1>
+{% for genre, books in groups %}
+<section>
+  <h2>{{ genre or "Not sorted yet" }} <span class="count">{{ books | length }}</span></h2>
+  {% if not genre %}<p class="quiet">Open Library doesn’t say what these are, or hasn’t been asked yet. Open a book to choose its genre.</p>{% endif %}
+  <ul class="bookcase">
+    {% for book in books %}<li>{{ m.tile(book) }}</li>{% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>Nothing is on this shelf. <a href="/search">Find a book</a> to put here.</p>
+{% endfor %}
+{% endblock %}

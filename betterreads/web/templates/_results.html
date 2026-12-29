@@ -1,0 +1,28 @@
+{% import "_macros.html" as m %}
+{% if q %}
+{% if failed %}<p class="note bad" role="alert">Open Library isn’t answering. Try again in a minute.</p>{% endif %}
+{% if by_hand or hits %}
+<ul class="entries">
+  {% for book in by_hand %}
+  <li><a href="/book/{{ book.key }}">{{ m.cover(book) }}<span class="what"><strong>{{ book.title }}</strong><span>{{ book.authors | authors }}</span><span class="quiet">Added by you</span></span></a></li>
+  {% endfor %}
+  {% for hit in hits %}
+  <li>{% if replacing %}<form method="post" action="/book/{{ replacing.key }}/match"><button name="olid" value="{{ hit.olid }}">{% else %}<a href="/book/{{ hit.olid }}">{% endif %}
+    {{ m.jacket(hit.title, hit.authors | authors, "/covers/" ~ hit.cover ~ "-M.jpg" if hit.cover) }}
+    <span class="what"><strong>{{ hit.title }}</strong><span>{{ hit.authors | authors }}</span><span class="quiet">{{ (hit.year | year) if hit.year }}</span></span>
+    {% if mine.get(hit.olid) %}<span class="tag">{{ statuses[mine[hit.olid]] }}</span>{% endif %}
+  {% if replacing %}</button></form>{% else %}</a>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% elif not failed %}
+<h2>No match for “{{ q }}”</h2>
+{% if not local %}<p>Try fewer words, or check the spelling. This search can’t correct typos yet.</p>{% endif %}
+{% endif %}
+{% if replacing %}
+<p class="more">Not here? Try other words, or <a href="/book/{{ replacing.key }}">leave it as it is</a>.{% if local %} You can also <a href="/search?q={{ q | urlencode }}&amp;source=openlibrary&amp;for={{ replacing.key }}">search Open Library itself</a>.{% endif %}</p>
+{% else %}
+<p class="more">Not here?
+{% if local %}<a href="/search?q={{ q | urlencode }}&amp;source=openlibrary">Search Open Library itself</a> or{% endif %}
+<a href="/add?title={{ q | urlencode }}">{{ "add" if local else "Add" }} it by hand</a>.</p>
+{% endif %}
+{% endif %}

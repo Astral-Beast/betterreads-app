@@ -1,0 +1,19 @@
+{% macro jacket(title, names, url, eager=False) -%}
+<span class="cover cloth{{ title | cloth }}"><span class="plain-jacket" aria-hidden="true"><span>{{ title }}</span><span>{{ names }}</span></span>{% if url %}<img src="{{ url }}" alt=""{% if not eager %} loading="lazy" decoding="async"{% endif %}>{% endif %}</span>
+{%- endmacro %}
+
+{% macro cover(book, size="M") -%}
+{{ jacket(book.title, book.authors | authors, cover_url(book, size)) }}
+{%- endmacro %}
+
+{% macro tile(book) -%}
+<a href="/book/{{ book.key }}" aria-label="{{ book.title }}">{{ cover(book) }}<span class="caption">{{ book.title }}</span></a>
+{%- endmacro %}
+
+{% macro stars(half) -%}
+<span class="stars s{{ half }}" role="img" aria-label="{{ half | stars }} out of 5 stars"></span>
+{%- endmacro %}
+
+{% macro error_note(error) -%}
+{% if error %}<p class="note bad" role="alert">{{ error }}</p>{% endif %}
+{%- endmacro %}

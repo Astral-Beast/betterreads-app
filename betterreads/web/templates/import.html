@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% set tab = "you" %}{% import "_macros.html" as m %}
+{% block title %}Import from Goodreads · BetterReads{% endblock %}
+{% block head %}{% if work and not work.done %}<meta http-equiv="refresh" content="4">{% endif %}{% endblock %}
+{% block main %}
+<h1>Import from Goodreads</h1>
+{{ m.error_note(error) }}
+{% if work and not work.done %}
+<p role="status"><strong>{{ work.handled }} of {{ work.total }}</strong> books so far.</p>
+<progress max="{{ work.total }}" value="{{ work.handled }}" aria-label="Books imported"></progress>
+{% if work.waiting %}<p class="note">Open Library isn’t answering. This carries on by itself when it does.</p>{% endif %}
+<p>You can leave this page. Books appear on your shelves as they’re found.</p>
+{% else %}
+{% if work %}
+<p role="status" class="note">Done. {{ work.matched }} of {{ work.total }} books are linked to Open Library.</p>
+{% if work.own_shelf %}<p>{{ work.own_shelf }} were on a shelf you named yourself. Those with a rating or a finish date went to Read, and the rest to Want to read.</p>{% endif %}
+{% if work.unmatched %}
+<h2>No sure match <span class="count">{{ work.unmatched | length }}</span></h2>
+<p>These are on your shelves with everything you wrote, but without a cover. Tap one to find its match.</p>
+<ul class="entries">
+  {% for book in work.unmatched %}
+  <li><a href="/search?q={{ (book.title ~ ' ' ~ (book.authors | authors)) | urlencode }}&amp;for={{ book.key }}">{{ m.cover(book) }}<span class="what"><strong>{{ book.title }}</strong><span>{{ book.authors | authors }}</span></span></a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if work.guessed %}
+<details class="fold">
+  <summary>Matched by title <span class="count">{{ work.guessed | length }}</span></summary>
+  <p>These had no ISBN that Open Library knows, so they were matched by title and author. They’re worth a glance.</p>
+  {% with entries = work.guessed %}{% include "_entries.html" %}{% endwith %}
+</details>
+{% endif %}
+<h2>Import again</h2>
+<p>A newer export only adds what’s missing here.</p>
+{% else %}
+<p>This brings over your shelves, star ratings, finish dates and reviews. Reviews arrive private. Tags, private notes and earlier re-reads don’t come across.</p>
+{% endif %}
+<ol class="steps">
+  <li>On Goodreads’ website, open <a href="https://www.goodreads.com/review/import" rel="noreferrer">Import and export</a>. Their app doesn’t have it.</li>
+  <li>Choose Export Library, wait for the link, and download the file.</li>
+  <li>Choose that file here.</li>
+</ol>
+<form method="post" action="/import" enctype="multipart/form-data" class="stack">
+  <label>Goodreads export <input type="file" name="export" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel" required></label>
+  <button class="main">Import books</button>
+</form>
+<p class="quiet">Your server looks the books up on Open Library by ISBN, or title and author. It never sends your ratings, dates or reviews.</p>
+{% endif %}
+{% endblock %}
