@@ -181,6 +181,12 @@
 
   const filename = `${title.replace(/[^\p{L}\p{N}]+/gu, " ").trim().slice(0, 60) || "Book"} review.png`;
   const say = (text) => { status.textContent = text; status.hidden = !text; };
+  // After asking about a review that was just saved, this leads back.
+  const finish = () => {
+    const back = card.querySelector(".not-now");
+    if (back) back.textContent = "Done";
+  };
+  keep.addEventListener("click", finish);
   let file = null;
   let cover;
   const show = async () => {
@@ -203,6 +209,7 @@
   send.addEventListener("click", async () => {
     try {
       await navigator.share({ files: [file] });
+      if (card.dataset.back) location.assign(card.dataset.back);
     } catch (error) {
       if (error.name !== "AbortError") say("Sharing didn’t work. Save the picture and send it from there.");
     }
@@ -211,6 +218,7 @@
     try {
       await navigator.clipboard.write([new ClipboardItem({ "image/png": file })]);
       say("Copied. Paste it into your message.");
+      finish();
     } catch { say("Copying didn’t work. Save the picture instead."); }
   });
   include?.addEventListener("change", show);

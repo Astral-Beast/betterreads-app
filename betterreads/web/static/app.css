@@ -241,8 +241,12 @@ dialog button { width: 100%; margin-top: .5rem; }
 
 /* A review as a picture */
 #card img { display: block; width: 100%; max-width: 28rem; height: auto; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.send, .not-now { max-width: 28rem; }
 .send { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1.25rem; }
-.send > * { flex: 1 1 9rem; max-width: 20rem; }
+#card > .not-now { display: flex; margin: -.5rem 0 1.25rem; }
+.send > * { flex: 1 1 9rem; }
+/* When asking, keep the answers in view even if the review is long. */
+#card[data-back] img { width: auto; max-width: 100%; max-height: 40vh; margin-inline: auto; }
 
 /* Finding and choosing */
 .find { display: flex; gap: .5rem; margin-bottom: .75rem; }

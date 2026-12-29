@@ -2,10 +2,15 @@
 {% block title %}Share {{ book.title }} · BetterReads{% endblock %}
 {% block head %}{% if review %}<script src="/static/card.js" defer></script>{% endif %}{% endblock %}
 {% block main %}
+{% if back and review %}
+<p class="quiet" role="status">Your review is saved.</p>
+<h1>Share it as a picture?</h1>
+{% else %}
 <p><a href="/book/{{ book.key }}">Back to {{ book.title }}</a></p>
 <h1>Share as a picture</h1>
+{% endif %}
 {% if review %}
-<div id="card" class="cloth{{ book.title | cloth }}" data-title="{{ book.title }}" data-authors="{{ book.authors | authors }}"
+<div id="card"{% if back %} data-back="{{ back }}"{% endif %} class="cloth{{ book.title | cloth }}" data-title="{{ book.title }}" data-authors="{{ book.authors | authors }}"
      data-stars="{{ review.half_stars or 0 }}" data-finished="{{ finished | stamp if finished }}" data-covers="{{ covers | tojson | forceescape }}">
   <img alt="" hidden>
   <p role="status">Drawing your picture</p>
@@ -18,6 +23,7 @@
     <button data-copy hidden>Copy picture</button>
     <a class="button" data-keep-file>Save picture</a>
   </div>
+  {% if back %}<a class="button not-now" href="{{ back }}">Not now</a>{% endif %}
 </div>
 <p class="quiet">The picture is made on this device and holds only what you see. Sharing it doesn’t open your account or your other books to anyone.</p>
 <noscript><p>Drawing the picture needs JavaScript.</p></noscript>

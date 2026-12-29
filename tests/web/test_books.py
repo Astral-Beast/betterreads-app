@@ -228,12 +228,14 @@ def test_tidying_open_library_text():
 
 def test_saving_a_review_returns_to_the_page_the_book_was_opened_from(owner):
     def review():
-        return owner.post("/book/OL1W/review", data={"body": "Tides"}, follow_redirects=False)
+        data = {"body": "Tides", "spoiler": "1"}
+        return owner.post("/book/OL1W/review", data=data, follow_redirects=False)
 
     def open_book(came_from):
         owner.get("/book/OL1W", headers={"referer": came_from})
 
-    assert review().headers["location"] == "/"
+    assert review().headers["location"] == "/book/OL1W/card?saved=1", "offers to share it"
+    assert review().headers["location"] == "/", "the text is the same, so nothing to ask"
     open_book("http://testserver/search?q=pira%26nesi+%C3%A9")
     open_book("http://testserver/book/OL1W/covers")
     assert review().headers["location"] == "/search?q=pira%26nesi+%C3%A9"

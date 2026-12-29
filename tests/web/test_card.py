@@ -25,3 +25,19 @@ def test_a_card_leaves_out_what_is_missing(app, owner):
     dates = {"finished_year": "2019", "finished_year_only": "1"}
     owner.post(f"{BOOK}/readings/1", data=dates)
     assert 'data-finished="2019"' in owner.get(CARD).text
+
+
+def test_a_new_or_changed_review_is_offered_as_a_picture(app, owner):
+    def save(**data):
+        answer = owner.post(f"{BOOK}/review", data=data)
+        return "Share it as a picture?" in answer.text, answer
+
+    owner.post(f"{BOOK}/shelf", data={"status": "read"})
+    owner.get(BOOK, headers={"referer": "http://testserver/search?q=pira"})
+    asked, answer = save(body="Tides")
+    assert asked and 'href="/search?q=pira">Not now' in answer.text
+    for same in ({"body": "Tides", "shared": "1"}, {"body": ""}):
+        asked, answer = save(**same)
+        assert not asked and str(answer.url).endswith("/search?q=pira")
+    assert save(body="Statues")[0]
+    assert "Not now" not in owner.get(CARD).text, "opened from the book instead"

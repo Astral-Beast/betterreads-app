@@ -144,6 +144,11 @@ def browsed_page(request: Request) -> str | None:
     return came.path + (f"?{came.query}" if came.query else "")
 
 
+def way_back(request: Request) -> str:
+    """Where the reader was before they opened a book."""
+    return local_path(unquote(request.cookies.get(CAME_FROM, "/")))
+
+
 def cover_url(book: sqlite3.Row, size: str = "M") -> str | None:
     """The cover this reader chose, or the usual one."""
     fields = book.keys()
@@ -611,7 +616,7 @@ def add_book_routes(app: FastAPI) -> None:
         return response
 
     @app.get("/book/{key}/card")
-    def card(request: Request, db: Db, reader: Reader, book: Book):
+    def card(request: Request, db: Db, reader: Reader, book: Book, saved: bool = False):
         """A picture of the reader's own review, drawn by card.js on their device."""
         me = (reader["id"], book["key"])
         choice = db.execute(
@@ -632,7 +637,7 @@ def add_book_routes(app: FastAPI) -> None:
         ).fetchone()
         covers = [cover_url(choice or book, size) for size in ("L", "M")]
         return page(
-            request, "card.html", book=book, review=review,
+            request, "card.html", book=book, review=review, back=way_back(request) if saved else None,
             finished=finished["finished_on"] if finished else None,
             covers=list(dict.fromkeys(url for url in covers if url)),
         )  # fmt: skip
@@ -724,13 +729,19 @@ def add_book_routes(app: FastAPI) -> None:
     ):
         body = body.replace("\r\n", "\n").strip()[:MAX_REVIEW]
         with db:
+            before = db.execute(
+                "SELECT body FROM reviews WHERE reader_id = ? AND book_key = ?",
+                (reader["id"], book["key"]),
+            ).fetchone()
             db.execute(
                 "INSERT INTO reviews (reader_id, book_key, body, spoiler, shared) "
                 "VALUES (?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET body = excluded.body, "
                 "spoiler = excluded.spoiler, shared = excluded.shared",
                 (reader["id"], book["key"], body, bool(spoiler), bool(shared)),
             )
-        return go(local_path(unquote(request.cookies.get(CAME_FROM, "/"))))
+        if body and body != (before["body"] if before else ""):
+            return go(f"/book/{book['key']}/card?saved=1")  # Asks whether to share it.
+        return go(way_back(request))
 
     @app.post("/book/{key}/readings/{reading_id}")
     def change_dates(
