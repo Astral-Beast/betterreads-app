@@ -6,6 +6,21 @@ Shelve, rate and review books from your phone. Book details and covers come from
 [Open Library](https://openlibrary.org), fetched by your server, so readers' browsers never
 contact another site.
 
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/images/reading.png" width="240" alt="The Reading page, with buttons for each shelf and two books in progress"><br>What you’re reading, and every shelf</td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/find.png" width="240" alt="Searching for “frankenstien shelly” finds Frankenstein by Mary Shelley"><br>Search that forgives typos</td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/shelves.png" width="240" alt="The Want to read shelf, with books grouped under Classics and Horror"><br>Shelves sorted by genre</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/images/community.png" width="240" alt="The community log, with books being read now and a newly finished book with its stars and review"><br>What other readers here are up to</td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/year.png" width="240" alt="A year page, with books, pages, average rating, top genres and covers"><br>Your year in books</td>
+    <td align="center" valign="top" width="33%"><img src="docs/images/share.png" width="240" alt="A preview of a review card with the cover, stars, finish date and review"><br>Reviews to send as a picture</td>
+  </tr>
+</table>
+
+The readers and reviews in these pictures are made up.
+
 ## Install and run it
 
 You need a server with Docker, and Tailscale to reach it from your phone.
